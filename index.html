@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>八字深度解讀｜己土女命</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;600;700;900&family=Noto+Sans+TC:wght@300;400;500&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body {
+  background:#000000 !important;
+  background-color:#000000 !important;
+  color:#ffffff;
+  font-family:'Noto Serif TC',serif;
+  overflow-x:hidden;
+  position:relative;
+}
+body::before {
+  content:''; position:fixed; inset:0;
+  background-image:
+    radial-gradient(ellipse at 25% 40%, rgba(180,140,60,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 75% 20%, rgba(220,80,40,0.06) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 80%, rgba(180,140,60,0.05) 0%, transparent 50%);
+  pointer-events:none; z-index:0;
+}
+body::after {
+  content:''; position:fixed; inset:-200%;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:0.35; pointer-events:none; z-index:1;
+  animation:grain 0.5s steps(1) infinite;
+}
+@keyframes grain {
+  0%,100%{transform:translate(0,0)}10%{transform:translate(-2%,-3%)}20%{transform:translate(3%,2%)}
+  30%{transform:translate(-1%,4%)}40%{transform:translate(2%,-1%)}50%{transform:translate(-3%,2%)}
+  60%{transform:translate(1%,-2%)}70%{transform:translate(3%,3%)}80%{transform:translate(-2%,1%)}90%{transform:translate(1%,-3%)}
+}
+
+/* ── COLOUR PALETTE ── */
+/* Earth gold */
+–eg:      #C9A84C;
+–eg-l:    #E8C96B;
+/* Fire accent */
+–fa:      #D4622A;
+–fa-l:    #F07840;
+/* Smoke / muted */
+–sm:      #aaaaaa;
+/* Jade */
+–jd:      #4A8C6E;
+
+.container { position:relative; z-index:2; max-width:900px; margin:0 auto; padding:0 24px 80px; }
+
+/* ══ HERO ══ */
+.hero { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; position:relative; padding:60px 0; }
+.hero-emblem {
+font-family:‘Ma Shan Zheng’,cursive;
+font-size:clamp(6rem,15vw,12rem);
+color:#C9A84C;
+line-height:1;
+text-shadow:0 0 60px rgba(201,168,76,0.55),0 0 120px rgba(201,168,76,0.25);
+animation:pulse-earth 4s ease-in-out infinite;
+margin-bottom:16px;
+}
+@keyframes pulse-earth {
+0%,100%{text-shadow:0 0 60px rgba(201,168,76,0.55),0 0 120px rgba(201,168,76,0.25)}
+50%{text-shadow:0 0 90px rgba(201,168,76,0.75),0 0 180px rgba(212,98,42,0.3)}
+}
+.hero-subtitle { font-family:‘Noto Sans TC’,sans-serif; font-size:0.75rem; letter-spacing:0.5em; color:#C9A84C; margin-bottom:32px; }
+.four-pillars { display:flex; gap:2px; margin:32px 0; }
+.pillar {
+display:flex; flex-direction:column; align-items:center;
+background:rgba(255,255,255,0.03); border:1px solid rgba(201,168,76,0.22);
+padding:20px 16px; position:relative; overflow:hidden;
+transition:all 0.4s ease; min-width:80px; cursor:default;
+}
+.pillar:hover { border-color:rgba(201,168,76,0.55); transform:translateY(-4px); }
+.pillar-label { font-size:0.6rem; letter-spacing:0.3em; color:#aaaaaa; margin-bottom:12px; font-family:‘Noto Sans TC’,sans-serif; }
+.pillar-tg { font-family:‘Ma Shan Zheng’,cursive; font-size:2.2rem; line-height:1; margin-bottom:4px; }
+.pillar-dz { font-family:‘Ma Shan Zheng’,cursive; font-size:2.2rem; line-height:1; }
+.pillar-ten-god { font-size:0.65rem; color:#aaaaaa; margin-top:10px; font-family:‘Noto Sans TC’,sans-serif; }
+.fire-c  { color:#F07840; }
+.earth-c { color:#C9A84C; }
+.metal-c { color:#C8C8D8; }
+.wood-c  { color:#7AB648; }
+.water-c { color:#63B3ED; }
+.hero-desc { font-size:0.95rem; color:rgba(255,255,255,0.6); line-height:2; max-width:520px; font-weight:300; }
+.scroll-hint {
+position:absolute; bottom:40px; left:50%; transform:translateX(-50%);
+display:flex; flex-direction:column; align-items:center; gap:8px;
+color:#aaaaaa; font-size:0.65rem; letter-spacing:0.3em;
+font-family:‘Noto Sans TC’,sans-serif; animation:bounce 2s ease-in-out infinite;
+}
+@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(8px)} }
+.scroll-hint::after { content:’’; width:1px; height:40px; background:linear-gradient(180deg,#aaaaaa,transparent); }
+
+/* ══ SECTIONS ══ */
+.section { padding:80px 0; border-top:1px solid rgba(201,168,76,0.1); }
+.section-header { display:flex; align-items:baseline; gap:20px; margin-bottom:48px; }
+.section-num { font-family:‘Ma Shan Zheng’,cursive; font-size:3rem; color:#C9A84C; opacity:0.45; line-height:1; }
+.section-title { font-size:1.5rem; font-weight:600; color:#C9A84C; letter-spacing:0.1em; }
+.section-subtitle { font-size:0.75rem; color:#aaaaaa; letter-spacing:0.3em; font-family:‘Noto Sans TC’,sans-serif; margin-top:4px; }
+
+/* ══ CARDS ══ */
+.card { background:rgba(255,255,255,0.02); border:1px solid rgba(201,168,76,0.15); padding:28px 32px; margin-bottom:20px; position:relative; overflow:hidden; }
+.card::before { content:’’; position:absolute; left:0; top:0; bottom:0; width:3px; background:#C9A84C; }
+.card-title { font-size:1rem; color:#C9A84C; font-weight:600; margin-bottom:14px; letter-spacing:0.05em; display:flex; align-items:center; gap:10px; }
+.card-title::before { content:‘◆’; font-size:0.5rem; color:#D4622A; }
+.card p { font-size:0.9rem; line-height:2; color:#ffffff; font-weight:300; }
+.card p + p { margin-top:12px; }
+
+.highlight { background:rgba(212,98,42,0.09); border:1px solid rgba(212,98,42,0.35); padding:16px 20px; margin:16px 0; font-size:0.88rem; line-height:1.9; color:#ffffff; }
+.highlight-gold { background:rgba(201,168,76,0.08); border:1px solid rgba(201,168,76,0.3); padding:16px 20px; margin:16px 0; font-size:0.88rem; line-height:1.9; color:#ffffff; }
+.highlight-special { background:rgba(100,60,180,0.09); border:1px solid rgba(140,100,220,0.35); padding:16px 20px; margin:16px 0; font-size:0.88rem; line-height:1.9; color:#ffffff; }
+.analogy { background:rgba(74,140,110,0.08); border-left:3px solid #4A8C6E; padding:16px 20px; margin:16px 0; font-size:0.88rem; line-height:1.9; color:#eeeeee; font-style:italic; }
+.analogy::before { content:‘🌿 白話翻譯｜’; font-style:normal; color:#4A8C6E; font-size:0.8rem; letter-spacing:0.1em; }
+
+.grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+
+/* ══ YUNLIU ══ */
+.yunliu-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(175px,1fr)); gap:12px; margin-top:24px; }
+.yun-card { background:rgba(255,255,255,0.02); border:1px solid rgba(201,168,76,0.12); padding:18px 16px; position:relative; transition:all 0.3s; }
+.yun-card:hover { border-color:rgba(201,168,76,0.38); background:rgba(255,255,255,0.05); transform:translateY(-2px); }
+.yun-card.active { border-color:#C9A84C; background:rgba(201,168,76,0.07); }
+.yun-card.active::after { content:‘▶ 當前’; position:absolute; top:8px; right:10px; font-size:0.6rem; color:#C9A84C; font-family:‘Noto Sans TC’,sans-serif; }
+.yun-age { font-size:0.65rem; color:#aaaaaa; margin-bottom:6px; font-family:‘Noto Sans TC’,sans-serif; letter-spacing:0.15em; }
+.yun-stem { font-family:‘Ma Shan Zheng’,cursive; font-size:1.8rem; line-height:1; color:#ffffff; }
+.yun-desc { font-size:0.72rem; color:#bbbbbb; margin-top:8px; line-height:1.6; font-family:‘Noto Sans TC’,sans-serif; }
+
+/* ══ SHENSHA ══ */
+.shensha-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+.shensha-item { border:1px solid rgba(201,168,76,0.15); padding:18px 20px; background:rgba(255,255,255,0.02); }
+.shensha-name { font-size:1.1rem; color:#C9A84C; font-weight:600; margin-bottom:8px; }
+.shensha-desc { font-size:0.82rem; color:#dddddd; line-height:1.8; font-family:‘Noto Sans TC’,sans-serif; font-weight:300; }
+
+/* ══ BONE ══ */
+.bone-display { display:flex; align-items:center; gap:40px; padding:40px; background:rgba(201,168,76,0.04); border:1px solid rgba(201,168,76,0.2); margin:24px 0; }
+.bone-num { font-family:‘Ma Shan Zheng’,cursive; font-size:5rem; color:#C9A84C; line-height:1; text-shadow:0 0 30px rgba(201,168,76,0.3); }
+.bone-unit { font-size:1.2rem; color:#aaaaaa; }
+.bone-text { flex:1; }
+.bone-text p { font-size:0.88rem; line-height:2; color:#dddddd; font-weight:300; }
+
+/* ══ WARNING / OPPO ══ */
+.warning-box { background:rgba(212,98,42,0.07); border:1px solid rgba(212,98,42,0.38); padding:28px 32px; margin:16px 0; }
+.warning-box h3 { color:#F07840; font-size:1.1rem; margin-bottom:14px; letter-spacing:0.1em; }
+.warning-box ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.warning-box ul li { font-size:0.88rem; line-height:1.8; color:#ffffff; font-weight:300; padding-left:20px; position:relative; }
+.warning-box ul li::before { content:‘▸’; position:absolute; left:0; color:#D4622A; }
+.oppo-box { background:rgba(74,140,110,0.07); border:1px solid rgba(74,140,110,0.38); padding:28px 32px; margin:16px 0; }
+.oppo-box h3 { color:#6EC49A; font-size:1.1rem; margin-bottom:14px; letter-spacing:0.1em; }
+.oppo-box ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.oppo-box ul li { font-size:0.88rem; line-height:1.8; color:#ffffff; font-weight:300; padding-left:20px; position:relative; }
+.oppo-box ul li::before { content:‘▸’; position:absolute; left:0; color:#6EC49A; }
+
+/* ══ VERDICT ══ */
+.verdict { text-align:center; padding:80px 40px; border-top:1px solid rgba(201,168,76,0.2); }
+.verdict-earth {
+font-family:‘Ma Shan Zheng’,cursive; font-size:clamp(4rem,10vw,7rem);
+color:transparent;
+background:linear-gradient(135deg,#D4622A 0%,#C9A84C 45%,#E8C96B 100%);
+-webkit-background-clip:text; background-clip:text; line-height:1; margin-bottom:24px;
+animation:shimmer 3s ease-in-out infinite;
+}
+@keyframes shimmer { 0%,100%{filter:brightness(1)} 50%{filter:brightness(1.2)} }
+.verdict-text { font-size:1rem; line-height:2.2; color:rgba(255,255,255,0.8); max-width:640px; margin:0 auto 32px; font-weight:300; }
+.verdict-seal { display:inline-block; border:2px solid #C9A84C; padding:10px 28px; font-family:‘Ma Shan Zheng’,cursive; font-size:1.2rem; color:#C9A84C; letter-spacing:0.3em; text-shadow:0 0 20px rgba(201,168,76,0.4); }
+
+/* ══ MISC ══ */
+.divider { display:flex; align-items:center; gap:20px; margin:40px 0; opacity:0.3; }
+.divider::before,.divider::after { content:’’; flex:1; height:1px; background:#C9A84C; }
+.divider span { font-family:‘Ma Shan Zheng’,cursive; font-size:1.2rem; color:#C9A84C; }
+.quote { border-left:2px solid #C9A84C; padding:12px 20px; margin:20px 0; font-size:0.85rem; color:#bbbbbb; font-style:italic; line-height:1.8; }
+.quote cite { display:block; margin-top:8px; font-size:0.75rem; color:#aaaaaa; font-style:normal; letter-spacing:0.1em; }
+.interaction-table { width:100%; border-collapse:collapse; font-size:0.82rem; font-family:‘Noto Sans TC’,sans-serif; }
+.interaction-table th { padding:10px 16px; text-align:left; background:rgba(201,168,76,0.08); color:#C9A84C; font-weight:500; letter-spacing:0.1em; border-bottom:1px solid rgba(201,168,76,0.2); }
+.interaction-table td { padding:12px 16px; border-bottom:1px solid rgba(201,168,76,0.06); color:#dddddd; line-height:1.7; vertical-align:top; }
+.interaction-table tr:hover td { background:rgba(255,255,255,0.02); }
+.tag { display:inline-block; padding:3px 10px; font-size:0.7rem; border-radius:2px; font-family:‘Noto Sans TC’,sans-serif; margin:2px; }
+.tag-fire  { background:rgba(212,98,42,0.2); color:#F07840; border:1px solid rgba(212,98,42,0.4); }
+.tag-earth { background:rgba(180,145,70,0.2); color:#C9A84C; border:1px solid rgba(180,145,70,0.4); }
+.tag-metal { background:rgba(180,165,130,0.2); color:#D4C5A0; border:1px solid rgba(180,165,130,0.4); }
+.tag-wood  { background:rgba(92,122,62,0.2); color:#9BC46A; border:1px solid rgba(92,122,62,0.4); }
+.tag-water { background:rgba(43,95,140,0.2); color:#7BB8E8; border:1px solid rgba(43,95,140,0.4); }
+
+/* ══ 特殊格局標籤 ══ */
+.special-badge {
+display:inline-block; padding:6px 18px;
+background:rgba(140,100,220,0.15); border:1px solid rgba(140,100,220,0.45);
+color:#C8A8FF; font-size:0.8rem; letter-spacing:0.2em;
+font-family:‘Noto Sans TC’,sans-serif; margin:8px 0;
+}
+
+@media(max-width:640px){
+.grid-2{grid-template-columns:1fr;}
+.four-pillars{gap:1px;}
+.pillar{padding:14px 10px;min-width:60px;}
+.pillar-tg,.pillar-dz{font-size:1.8rem;}
+.shensha-grid{grid-template-columns:1fr;}
+.bone-display{flex-direction:column;gap:16px;text-align:center;}
+.section-num{font-size:2rem;}
+.section-title{font-size:1.2rem;}
+}
+</style>
+
+</head>
+<body style="background:#000000 !important;background-color:#000000 !important;">
+<div class="container">
+
+<!-- ════ HERO ════ -->
+
+<section class="hero">
+  <div class="hero-emblem">己</div>
+  <div class="hero-subtitle">辛巳 辛卯 己巳 己巳｜己土女命深度解讀</div>
+
+  <div class="four-pillars">
+    <div class="pillar">
+      <div class="pillar-label">年柱</div>
+      <div class="pillar-tg metal-c">辛</div>
+      <div class="pillar-dz fire-c">巳</div>
+      <div class="pillar-ten-god">食神</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-label">月柱</div>
+      <div class="pillar-tg metal-c">辛</div>
+      <div class="pillar-dz wood-c">卯</div>
+      <div class="pillar-ten-god">食神</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-label">日柱</div>
+      <div class="pillar-tg earth-c">己</div>
+      <div class="pillar-dz fire-c">巳</div>
+      <div class="pillar-ten-god">日主</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-label">時柱</div>
+      <div class="pillar-tg earth-c">己</div>
+      <div class="pillar-dz fire-c">巳</div>
+      <div class="pillar-ten-god">比肩</div>
+    </div>
+  </div>
+
+  <div class="hero-desc">
+    納音：白蠟金・松柏木・大林木・大林木<br>
+    地勢：帝旺・病・帝旺・帝旺<br>
+    骨重 <strong style="color:#C9A84C">3兩7錢</strong>｜起運 <strong style="color:#C9A84C">9年6月</strong>
+  </div>
+  <div class="scroll-hint">向下探索</div>
+</section>
+
+<!-- ════ 壹：格局鑑定 ════ -->
+
+<section class="section">
+  <div class="section-header">
+    <div class="section-num">壹</div>
+    <div>
+      <div class="section-title">格局鑑定</div>
+      <div class="section-subtitle">FORMAT · STRENGTH · SPECIAL STRUCTURE</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">格局判定：食神格，需審視從格可能性</div>
+    <p>月柱辛卯，天干透辛金——辛為己土之食神，依《子平真詮》「月令透干定格」，論為<strong style="color:#E8C96B;">食神格</strong>。然本命盤結構極為特殊，須進一步審視：</p>
+    <p>四柱天干：辛・辛・己・己，兩組完全重複。地支：巳・卯・巳・巳，三巳一卯。整體命盤火土之氣極旺，食神（辛金）雖透干，但巳火反克辛金（火克金），食神力量實際受壓。</p>
+    <div class="highlight-special">
+      <strong style="color:#C8A8FF;">⬡ 特殊格局審查：從兒格（從食傷格）之可能</strong><br>
+      《子平真詮》：「從兒格者，日主極弱，全局食傷當旺，無印星護身、無比劫助身，棄命從之。」<br>
+      本命：巳火三現（年日時），巳藏丙火（正印）、戊土（劫財）、庚金（傷官）。雖有正印藏支，但透干者為辛金食神，且卯木為己土之七殺——命局有從食傷之傾向，但因巳中藏印（丙火生己土），未能純粹從格。<br>
+      <strong>結論：食神格身強，帶從兒格之傾向，是一個「半從半正」的複雜命盤。</strong>
+    </div>
+    <div class="analogy">你的命盤就像一個非常特別的樂隊——三個鼓手（三巳火）同時在打節拍，兩個吉他手（辛辛）同時在彈旋律，還有兩個主唱（己己）。這個樂隊非常有個性，能量極強，但也需要一個懂得協調所有人的指揮。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">身強身弱判斷：身強偏旺（火土並旺）</div>
+    <p><strong style="color:#E8C96B;">助旺日主的力量：</strong>日支巳火（帝旺）、時支巳火（帝旺）、年支巳火（帝旺）——三巳生土，火生己土，日主在地支得到極強的生扶。時柱己土比肩，進一步強化日主。日主在三巳之地，帝旺三現，身強之極。</p>
+    <p><strong style="color:#F07840;">泄耗日主的力量：</strong>年干辛金（食神）、月干辛金（食神）透干泄身；月支卯木（七殺）克身。然卯木單見，力量不敵三巳火生土之勢。整體評估：<strong style="color:#F07840;">身強，食神格，以泄秀為宜。</strong></p>
+    <div class="highlight">
+      <strong>綜合判斷：</strong>身強食神格——日主過旺，喜食傷（金）泄秀，喜財星（水）流通，忌印星（火）再旺、忌比劫（土）助身。用神以辛庚金（食傷）為首，壬癸水（財星）為輔。
+    </div>
+    <div class="analogy">你就像一個能量爆棚的人——體力超好，思維活躍，每天都有做不完的事。這種能量是天賦，但也需要「出口」：如果沒有適合的管道把能量釋放出去，就會變成焦慮、控制欲或者對周圍人的壓迫感。找到你的出口，是這輩子最重要的事。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">調候用神 vs 扶抑用神</div>
+    <p><strong style="color:#E8C96B;">調候：</strong>己生卯月（仲春），春土得令，但三巳並現，火氣過旺，命局偏燥。《窮通寶鑒》卯月己土：「先用癸水滋潤，次取丙火溫土。」然此命丙火（巳中藏干）已極旺，不需再補，最需癸壬水來潤燥——調候用神為水（癸壬）。</p>
+    <p><strong style="color:#E8C96B;">扶抑：</strong>身強過旺，宜泄宜剋。喜：辛庚金（食傷泄身）、壬癸水（財星流通）、甲乙木（官殺剋身，但需適量）。忌：丙丁火（印星再旺助身）、戊己土（比劫再助身）。</p>
+    <div class="highlight-gold">
+      <strong>用神序列：</strong>壬癸亥子水（第一喜，調候＋財星）→ 庚辛申酉金（第二喜，食傷泄秀）→ 甲乙寅卯木（第三喜，官殺制身）<br>
+      <strong>忌神序列：</strong>丙丁午火（最忌，印星助旺）→ 戊己辰丑土（次忌，比劫助旺）
+    </div>
+    <div class="analogy">你的命盤太「熱」了——就像夏天的田地，陽光充足、土地肥沃，但如果沒有雨水（壬癸水），土地就會乾裂，種什麼都長不好。你人生最需要的，是「流動感」和「滋潤」——無論是知識的流動、財富的流通、還是情感的滋養。</div>
+  </div>
+
+  <div class="quote">
+    「己土卑濕，中正蓄藏；不愁木盛，不畏水狂；火少火晦，金多金光；若要物旺，宜助宜幫。」<br>
+    <cite>——《滴天髓》論己土</cite>
+  </div>
+</section>
+
+<!-- ════ 貳：十神心理原型 ════ -->
+
+<section class="section">
+  <div class="section-header">
+    <div class="section-num">貳</div>
+    <div>
+      <div class="section-title">十神心理原型對照</div>
+      <div class="section-subtitle">ARCHETYPE · PSYCHOLOGY · PERSONALITY</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">食神 × 2（年月辛金）——命盤主旋律：生命享受者</div>
+    <p>兩柱食神透干，是命盤能量最顯著的符號。食神原型：<strong style="color:#E8C96B;">享受生命出口的表達者</strong>——美食、藝術、創意、教學、生活美學，都是食神的天地。兩辛並透，食神能量加倍，說明你對「如何把生命過得有品質、有質感」有著與生俱來的敏銳度。</p>
+    <p>心理層面：食神格的人天生有安全感，不喜歡被強迫，習慣按照自己的節奏生活。兩食神並透的女命，往往有很強的個人品味，對「不喜歡的事情」有清晰的直覺拒絕能力，但也可能因此顯得固執或不易妥協。</p>
+    <div class="analogy">你就是那種走進餐廳，不看菜單就知道自己要點什麼的人。不是挑剔，是品味。你對「好」和「不好」有非常清楚的感知，這是你最珍貴的天賦之一。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">正印（巳藏丙火）——深層的安全感來源</div>
+    <p>正印藏於三巳之中（丙火），未透天干但根氣極旺。正印是「被保護、被認可」的心理需求——雖然食神格的你看起來自在灑脫，但內心深處有一個渴望被看見、被肯定的聲音，只是你不太容易對外表達它。</p>
+    <p>三巳藏印，說明這股「被保護的渴望」貫穿一生，而且來自生命本身（火生土）。你不需要靠別人給你安全感，你的安全感是自己生出來的——但當有人真心看見你，你會比任何人都更感動。</p>
+    <div class="analogy">你表面上很獨立、很有主見，但偶爾你也會希望有人告訴你「你做得很好」。那個希望被看見的自己，一點都不弱——它只是藏在你強大的外表背後，等待被真正理解的人發現。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">七殺（月支卯木）——壓制下的突破本能</div>
+    <p>月支卯木為己土之七殺，單見於月支。七殺原型：<strong style="color:#F07840;">危機中的突破者</strong>——在壓力與挑戰中反而激發出最強的應變能力。然身強食神格，七殺力量相對弱，更多表現為：偶爾有對抗現狀、突破規則的衝動，但通常會被食神的「享受當下」能量所平衡。</p>
+    <p>卯月出生，七殺在月令有一定力量。這意味著：你青年期（月柱主導階段）有過一段與環境對抗、尋求自我定位的時期，這段張力反而是你建立自我風格的重要養分。</p>
+    <div class="analogy">你骨子裡有一點「叛逆者」的基因——不是那種喜歡惹麻煩的叛逆，而是「我知道規則，但我選擇走自己的路」的那種。這一點讓你在人生關鍵時刻，比其他人更敢做出不一樣的選擇。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">傷官（巳藏庚金）——潛藏的才華倒逼能量</div>
+    <p>傷官藏於三巳之中（庚金），與正印（丙火）同藏。傷官原型：<strong style="color:#E8C96B;">才華倒逼改革的內在壓力</strong>——你有非常強的批判性思維，對「不完美的事情」有天然的改革衝動。傷官藏支未透，說明這股能量不是外顯的挑釁，而是內在的完美主義。</p>
+    <div class="analogy">你常常在心裡想「這件事明明可以做得更好」，但不一定每次都說出口。這個「更好」的標準，是你推動自己和環境進步的內在引擎——善用它，是你最強的競爭力。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">比肩（時干己土）——晚年的自我主張</div>
+    <p>時干己土比肩，代表晚年（46歲後）自我意識最為清晰的階段。比肩原型：<strong style="color:#E8C96B;">同儕競爭與自我主張</strong>——你在晚年會越來越清楚「我是誰、我要什麼」，不再需要從別人的眼光中確認自己的價值。時柱比肩同時也暗示子女或晚年的生活環境中，有同類能量的共鳴與碰撞。</p>
+    <div class="analogy">你晚年會是那種很有自己想法、不輕易被說服的長者——不是固執，是歷經人生沉澱後的清醒。那時候的你，最像真正的自己。</div>
+  </div>
+</section>
+
+<!-- ════ 叁：宮位映射 ════ -->
+
+<section class="section">
+  <div class="section-header">
+    <div class="section-num">叁</div>
+    <div>
+      <div class="section-title">宮位生活映射</div>
+      <div class="section-subtitle">PILLARS · LIFE STAGES · ENVIRONMENT</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">年柱 辛巳｜0–15歲·原生家庭</div>
+    <p><strong style="color:#E8C96B;">辛金食神坐巳火（帝旺）：</strong>辛金在巳為長生，但巳中丙火同時克金——食神能量一邊在生長，一邊承受壓力。原生家庭的氛圍：有資源、有文化（食神），但同時有某種火的壓迫感（長輩的熱情或過度關注）。</p>
+    <p>巳藏丙火（正印）：家族遺傳有強烈的「保護欲」文化，長輩對你充滿期待與呵護，但這種呵護有時也是一種壓力。納音白蠟金：白蠟是精煉之金，原生家庭有追求精緻、品質的文化底色，你從小就被培養出對美好事物的鑑賞力。</p>
+    <div class="analogy">你的童年是「被愛包圍但有點喘不過氣」的類型——家裡對你很好，但那種「好」帶著滿滿的期待，讓你從小就學會了如何在別人的眼光下展現最好的自己。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">月柱 辛卯｜16–30歲·社會化與職業</div>
+    <p><strong style="color:#F07840;">辛金食神坐卯木（七殺之地，病地）：</strong>食神坐在七殺的地支，這是整個命盤最大的張力所在。青年期（16-30歲）是食神的才華欲望與七殺的環境壓力正面相遇的階段——你想盡情表達自己（食神），但環境給了你很多「不按你的方式來」的挑戰（七殺卯木）。</p>
+    <p>這段時期你可能有：遇到強勢的老師或主管、某段讓你感覺被壓制的關係、或者在尋找「我到底擅長什麼」的過程中有過迷茫。納音松柏木：松柏耐寒，這段時期的艱難反而塑造出你不怕逆境的韌性。</p>
+    <div class="analogy">16到30歲，你就像一棵在石縫裡長大的松樹——環境給了你各種阻礙，但你就是想辦法長出去了。那些壓力沒有打垮你，反而讓你的根長得更深。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">日柱 己巳｜31–45歲·自我與伴侶</div>
+    <p><strong style="color:#E8C96B;">己坐巳，帝旺之地：</strong>日主在日支得帝旺，是整個命盤中日主能量最集中的宮位。31-45歲，是你能量最充沛、最像「完整版的自己」的階段。巳火極旺，照耀萬物，你在這個時期有極強的磁場與感染力。</p>
+    <p>日支巳藏丙（正印）、庚（傷官）、戊（劫財）：伴侶宮能量複雜——你在感情中展現的面向極多：有溫柔的保護欲（丙火印），有對完美的要求（庚金傷官），有強烈的自我意識（戊土劫財）。這讓你在親密關係中既令人著迷，又讓人感到壓力。</p>
+    <div class="highlight-gold">
+      納音大林木：大樹之木，日柱大林木代表此階段你是「頂天立地」的存在——事業、家庭、自我都在這段時間紮根、立柱。
+    </div>
+    <div class="analogy">31到45歲，你就是那棵大樹——枝葉茂盛，讓人想來乘涼。你的能量、你的氣場、你的存在感，在這段時間是你一生中最強的。感情上你需要一個能「承接你的能量」的伴侶，而不是被你的光蓋過去的人。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">時柱 己巳｜46歲後·晚年與子息</div>
+    <p><strong style="color:#E8C96B;">己土比肩坐巳（帝旺）：</strong>時柱與日柱完全伏吟（己巳=己巳），這是極為罕見的結構。意味著：晚年的你與中年的你高度一致——你不是那種「老了就變了另一個人」的類型，而是越活越純粹，越老越像最真實的自己。</p>
+    <p>時柱比肩，晚年有強烈的自我主張，適合走自己的路。時支巳中藏庚（傷官），晚年仍有批判性思維與創造衝動活躍，可能是個對周遭事物有強烈見解的長者。子女宮比肩，子女個性與你相似，可能有激烈的意見交流，但本質上是理解彼此的。</p>
+    <div class="analogy">你的晚年不是「退休」，是「更大聲地做自己」。你會是那種讓周圍年輕人覺得「哇這個阿姨/奶奶好有個性」的類型。這是褒獎，不是批評。</div>
+  </div>
+
+  <div class="divider"><span>刑沖合害</span></div>
+
+  <div class="card">
+    <div class="card-title">宮位間互動——刑沖合害具象化</div>
+    <table class="interaction-table">
+      <tr>
+        <th>互動</th>
+        <th>宮位</th>
+        <th>生活具象</th>
+      </tr>
+      <tr>
+        <td><span class="tag tag-fire">巳巳巳自刑</span></td>
+        <td>年支＋日支＋時支</td>
+        <td>三巳自刑，是命盤中最重要的地支互動。《三命通會》：「自刑者，其性剛烈，易自傷、自我要求過高。」三巳自刑意味著：你對自己的標準極高，容易在「我應該做得更好」的念頭中反覆自我消耗。這也與傷官藏支的完美主義傾向高度吻合。</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-fire">巳申六害</span></td>
+        <td>三巳 vs 申運</td>
+        <td>巳申六害（遇申運時引動）。逢申年或申大運，原本穩固的巳火能量受到暗中消耗，可能出現：健康隱患、人際關係中的暗箭、或財務上的不明損失。這是需要特別留意的週期。</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-wood">卯戌六合</span></td>
+        <td>月支 vs 流年/大運</td>
+        <td>月支卯木（七殺），逢戌年或戌運時卯戌六合火——七殺被合化為火，等於原本剋身的壓力轉化為助身的能量。這是一種「壓力轉化為資源」的象徵，也是你逢戌運時往往有意外收穫的原因。</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-fire">日時伏吟</span></td>
+        <td>日柱 vs 時柱</td>
+        <td>日柱己巳與時柱己巳完全相同，構成伏吟。心理上：你中年的核心信念與晚年幾乎一致，不容易因為年紀增長而改變根本價值觀。這是穩定，也是固執——取決於你如何使用這股一致性。</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<!-- ════ 肆：天干地支互動 ════ -->
+
+<section class="section">
+  <div class="section-header">
+    <div class="section-num">肆</div>
+    <div>
+      <div class="section-title">天干地支互動分析</div>
+      <div class="section-subtitle">STEMS · BRANCHES · INTERACTION</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">天干：辛辛並透，己己並透</div>
+      <p><strong style="color:#E8C96B;">辛辛並透（食神疊加）：</strong>兩辛金食神同時透干，能量叠加而非相合。意義：食神的表達欲、品味感、創意力，在你身上是雙倍濃度。你對「好品質」的感知力幾乎是本能級別的，在美學、藝術、生活方式領域有天賦優勢。</p>
+      <p><strong style="color:#E8C96B;">己己並透（日主疊字）：</strong>日主與時干同字，代表自我認同感極強。你非常清楚「我是誰」，不容易被外在環境動搖核心信念。這股力量是定力，也可能是在關係中讓對方感到「你很難被改變」的來源。</p>
+      <div class="analogy">你身上有兩個超強的頻道同時在播：一個是「我品味超好」，另一個是「我就是我」。這兩個頻道加在一起，讓你在人群中有一種特別的存在感——很難被忽視，也很難被模仿。</div>
+    </div>
+
+```
+<div class="card">
+  <div class="card-title">地支：三巳自刑（最核心互動）</div>
+  <p><strong style="color:#F07840;">巳巳巳三自刑：</strong>同一地支三現為自刑之極。《神峰通考》：「自刑之人，聰慧過人，然多自我消耗，難以輕鬆。」三巳自刑是這個命盤最需要被看見的結構——它不是外部的衝擊，而是長期內在的自我剋制與高標準。</p>
+  <p>正面：這股自我要求讓你在任何領域都能做到很高水準。負面：你比其他人更容易對「自己沒做到最好」感到痛苦，即使在別人眼裡你已經表現得很好。</p>
+  <div class="analogy">你自己是你最嚴格的考官。你給自己打分的標準，比任何老師、主管、伴侶都更嚴苛。學會對自己說「夠好了」，是你這一生最重要的功課。</div>
+</div>
+
+<div class="card">
+  <div class="card-title">地支：巳卯暗拱木局</div>
+  <p><strong style="color:#9BC46A;">巳卯暗拱寅木：</strong>巳與卯之間暗拱寅木，形成木局趨勢（寅卯巳為木氣匯聚）。木為己土七殺，七殺之氣在暗中被強化，意味著：你感受到的「外部壓力與挑戰」比命盤表面看起來更大。</p>
+  <p>同時，木（七殺）克土（日主），但身強的己土能夠承受，這股克力反而成為你進步的動力。逢木旺之年（甲乙寅卯年），壓力明顯，但也是成長最快的時候。</p>
+  <div class="analogy">你感受到的壓力和挑戰，其實比外人看到的更多——但你有能力承受，而且這些壓力恰恰是讓你持續進化的燃料。</div>
+</div>
+
+<div class="card">
+  <div class="card-title">地支：卯巳相害（月支 vs 日時支）</div>
+  <p><strong style="color:#aaaaaa;">卯巳六害（暗耗）：</strong>月支卯木與日支巳火之間構成六害，是「表面平靜、暗中消耗」的關係。心理層面：你在16-30歲形成的「與壓力對抗」的生存策略，與中年後「享受帝旺能量」的狀態之間，存在長期的暗中摩擦。</p>
+  <p>具象表現：你可能有一種長期的「放鬆下來之後又被什麼拉住」的感覺——某個習慣性的緊張或警覺，在你最自在的時候悄悄浮現。這與三巳自刑共同構成你內在張力的雙重來源。</p>
+  <div class="analogy">有時候你明明可以好好休息了，但就是有個聲音在提醒你「還有事沒做完」。不是真的有事，是你的神經系統還沒有學會完全放鬆。這是可以練習改變的。</div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- ════ 伍：大運流年 ════ -->
+
+<section class="section">
+  <div class="section-header">
+    <div class="section-num">伍</div>
+    <div>
+      <div class="section-title">大運流年交叉分析</div>
+      <div class="section-subtitle">LUCK PILLARS · ANNUAL STARS · CURRENT</div>
+    </div>
+  </div>
+
+  <div class="yunliu-grid">
+    <div class="yun-card">
+      <div class="yun-age">10歲起</div>
+      <div class="yun-stem water-c">壬辰</div>
+      <div class="yun-desc">壬水正財，辰土劫財。財星初現，童年有財務意識萌芽，辰土帶濕潤之氣，略緩命局燥熱。</div>
+    </div>
+    <div class="yun-card">
+      <div class="yun-age">20歲起</div>
+      <div class="yun-stem water-c">癸巳</div>
+      <div class="yun-desc">癸水偏財，巳火帝旺。水火並行，財星與正印並見，青年期有才華與資源並發的窗口，但巳火又強，需小心過旺。</div>
+    </div>
+    <div class="yun-card">
+      <div class="yun-age">30歲起</div>
+      <div class="yun-stem wood-c">甲午</div>
+      <div class="yun-desc">甲木正官，午火正印。官印相生，但官殺助印再生身，身旺更旺，事業有成但內在壓力增加，需主動泄壓。</div>
+    </div>
+    <div class="yun-card">
+      <div class="yun-age">40歲起</div>
+      <div class="yun-stem wood-c">乙未</div>
+      <div class="yun-desc">乙木七殺，未土劫財。七殺大運，壓力與挑戰並至，但乙木剋身對身強之己土有制衡作用，是磨礪後突破的大運。</div>
+    </div>
+    <div class="yun-card active">
+      <div class="yun-age">50歲起</div>
+      <div class="yun-stem fire-c">丙申</div>
+      <div class="yun-desc">丙火正印，申金傷官。印傷並行，學習與表達同步強化，丙火雖為忌神但申金（用神）制衡，整體可接受。</div>
+    </div>
+    <div class="yun-card">
+      <div class="yun-age">60歲起</div>
+      <div class="yun-stem metal-c">丁酉</div>
+      <div class="yun-desc">丁火偏印，酉金食神。食神得地，才華表達能量回升，酉金是本命最喜的金氣，晚年有才華綻放的好時光。</div>
+    </div>
+    <div class="yun-card">
+      <div class="yun-age">70歲起</div>
+      <div class="yun-stem earth-c">戊戌</div>
+      <div class="yun-desc">戊土劫財，戌土比劫。比劫大運，土氣過旺，注意健康（土旺傷水，腎、消化系統），保持作息規律。</div>
+    </div>
+    <div class="yun-card">
+      <div class="yun-age">80歲起</div>
+      <div class="yun-stem earth-c">己亥</div>
+      <div class="yun-desc">己土比肩，亥水正財。水土並行，晚年財星終現且根氣穩，生活物質無憂，內心趨於平靜。</div>
+    </div>
+    <div class="yun-card">
+      <div class="yun-age">90歲起</div>
+      <div class="yun-stem metal-c">庚子</div>
+      <div class="yun-desc">庚金傷官，子水偏財。傷官生財，是命盤最完美的泄秀格局，長壽且晚景清明。</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:24px;">
+    <div class="card-title">2025 乙巳年｜流年解析</div>
+    <p><strong style="color:#E8C96B;">乙木流年（七殺）：</strong>乙木為己土之七殺，七殺流年對身強日主是「有益的制衡」。乙木在身強的命盤中，是一種難得的「有人敢說你不對」的能量——這一年你可能遇到真正讓你思考、讓你成長的挑戰或對手，而這恰恰是你需要的。</p>
+    <p><strong style="color:#E8C96B;">巳火流年：</strong>流年巳火與本命年支、日支、時支三巳再度疊加——四巳並現，三巳自刑的能量在2025年大幅加強。這意味著：你的內在自我要求與自我審視會在這一年達到極致，需要特別注意不要陷入過度自我批判的迴圈。</p>
+    <p>同時，乙巳年乙木七殺加強，加上當前大運丙申（正印）：印生身而七殺制身，命局有一定的動盪感。但對身強的己土而言，有制衡反而是好事。</p>
+    <div class="highlight-gold">
+      ★ 2025最適合做的事：接受有建設性的批評、主動學習自己不擅長的領域、在壓力中尋找突破口。這一年的「阻力」是偽裝成困境的禮物。
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">2026 丙午年｜流年解析</div>
+    <p><strong style="color:#F07840;">丙火流年（正印）：</strong>丙火為己土之正印，但忌神飛臨——正印是身強命盤最需要警惕的流年。丙火生土（助旺日主），身旺更旺，能量過滿的狀態下，最容易出現：情緒衝動、人際摩擦、過於固執己見。</p>
+    <p><strong style="color:#F07840;">午火流年：</strong>午火為己土之正印（帝旺之地），正印疊加。午火同時與巳火構成巳午未三合火局趨勢（需未配合），火氣再度加強。這是整個命盤火氣最旺的流年組合之一。</p>
+    <p>與當前大運丙申相疊：大運丙火再遇流年丙火，正印能量雙重疊加，是「火上加火」的格局。需要特別留意：</p>
+    <div class="highlight">
+      ⚠️ 2026年核心提示：情緒管理是第一要務。火旺之年容易發脾氣、說重話、做衝動決定。刻意放慢決策節奏，多聽少說，讓水（財星）來調和——多接觸自然水環境（海邊、湖畔），有實際的調候效果。
+    </div>
+    <div class="analogy">2026年就像你的內在能量全開到最大音量——每件事都讓你有強烈感受，每個觀點你都想表達。這不是壞事，但音量太大容易傷到周圍的人，也傷到自己。學習調音，不是關掉，是調到最好聽的那個音量。</div>
+  </div>
+</section>
+
+<!-- ════ 陸：神煞 ════ -->
+
+<section class="section">
+  <div class="section-header">
+    <div class="section-num">陸</div>
+    <div>
+      <div class="section-title">神煞解讀</div>
+      <div class="section-subtitle">DIVINE STARS · AUSPICIOUS · INAUSPICIOUS</div>
+    </div>
+  </div>
+
+  <div class="shensha-grid">
+    <div class="shensha-item">
+      <div class="shensha-name" style="color:#E8C96B;">天乙貴人</div>
+      <div class="shensha-desc">己土天乙貴人見子申。命盤四柱無子申，天乙貴人未入命，但逢子年（壬子、癸子）或申年，貴人能量明顯啟動。當前大運丙申——申金在大運地支，天乙貴人正在此運期間發揮作用。50-60歲是貴人運最旺的時段，善用這個窗口。</div>
+    </div>
+    <div class="shensha-item">
+      <div class="shensha-name" style="color:#9BC46A;">文昌貴人</div>
+      <div class="shensha-desc">己土文昌在酉。命盤無酉，但大運60歲起進入丁酉，文昌大運來臨。學術、寫作、教學、知識傳播類的成就，在60歲後的丁酉大運會有特別的發光機會。同時，酉為食神之地（辛酉），文昌與食神同宮，知識轉化為品味與表達，是你最自然的才華路徑。</div>
+    </div>
+    <div class="shensha-item">
+      <div class="shensha-name" style="color:#7BB8E8;">驛馬</div>
+      <div class="shensha-desc">巳酉丑見申為驛馬。命盤三巳並現，驛馬信號極強——你的人生中有非常明顯的移動、遷徙、環境改變的特質。三巳自刑加上驛馬，暗示每次環境改變往往伴隨著內在的劇烈自我審視。大運逢申（當前丙申運），驛馬被引動，這個時期有出行、遷移或事業方向改變的信號。</div>
+    </div>
+    <div class="shensha-item">
+      <div class="shensha-name" style="color:#FFB8A0;">桃花</div>
+      <div class="shensha-desc">子午卯酉為桃花。月支卯木為己土七殺，同時也是桃花之地——桃花坐在七殺的位置，這是「吸引力中帶壓力感」的桃花類型。你對他人有強烈的吸引力，但感情中容易遇到與你個性相當、甚至更強勢的對象，形成既吸引又博弈的關係動態。</div>
+    </div>
+    <div class="shensha-item">
+      <div class="shensha-name" style="color:#F07840;">羊刃</div>
+      <div class="shensha-desc">己土羊刃在午。命盤無午，羊刃未入命，性格上少了一分急躁剛烈。然三巳自刑本身已帶有「刀口般的自我要求」，實際上起到了類似羊刃的心理效應——高標準、強執行力、不輕易妥協，是你的行事風格。逢午年（甲午大運，30歲起），羊刃被引動，那段時期需特別注意衝動與過剛。</div>
+    </div>
+    <div class="shensha-item">
+      <div class="shensha-name" style="color:#D4C5A0;">孤辰寡宿</div>
+      <div class="shensha-desc">巳午未年生者，孤辰在申，寡宿在辰。大運丙申（50-60歲）運支坐申，孤辰臨大運——這個十年可能有一段「更需要獨處、更需要內省」的時期。不是孤獨，而是人生沉澱的必要靜默期。接受這個靜默，才能在60歲後的丁酉運迎來真正的花開。</div>
+    </div>
+  </div>
+
+  <div class="analogy" style="margin-top:24px;">
+    你的桃花坐在七殺的位置（月支卯木），意思是：你最吸引到的人，往往是那種「強到讓你感覺有壓力」的類型。這不是詛咒，而是你的能量級別太高，普通的平靜很難讓你感到心動。學會辨別「有壓力但有成長」和「有壓力只有傷害」的感情，是你的情感課題。
+  </div>
+</section>
+
+<!-- ════ 柒：稱骨訣 ════ -->
+
+<section class="section">
+  <div class="section-header">
+    <div class="section-num">柒</div>
+    <div>
+      <div class="section-title">稱骨訣·先天能量解讀</div>
+      <div class="section-subtitle">BONE WEIGHT · INNATE CAPACITY · SOFTWARE UPGRADE</div>
+    </div>
+  </div>
+
+  <div class="bone-display">
+    <div>
+      <div class="bone-num">3<span class="bone-unit">兩</span>7<span class="bone-unit">錢</span></div>
+    </div>
+    <div class="bone-text">
+      <p>《袁天罡稱骨歌》3兩7錢：「一生衣祿豐盈，中年有成，晚景尚佳」等級。先天能量屬於中等偏上的配備——不是頂配，但硬件質量紮實，後天有充分的升級空間。</p>
+      <p>有趣的是：本命骨重3兩7錢，與第一份丙火女命相同。但兩個命盤的「運作方式」截然不同——丙火是在壓力中燃燒，己土是在豐旺中尋找出口。相同的硬件，不同的操作系統，走出完全不同的人生路徑。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">骨重 3兩7錢 × 食神格身強的人生質地</div>
+    <p>食神格身強的命盤，先天帶來的是「豐厚的自我能量」。3兩7錢的骨重告訴你：你的能量是真實且充沛的，不是假象。問題從來不是「你夠不夠」，而是「你的能量往哪裡流」。</p>
+    <p>最佳的人生路線是：<strong style="color:#E8C96B;">品味→創造→影響</strong>。你有天生的審美力（食神），有強大的執行力（身強），有不怕壓力的韌性（三巳自刑磨礪而來）。把這三者結合，你能在任何你真正投入的領域創造出讓人印象深刻的成果。</p>
+    <div class="analogy">你的出廠配備是：一個高性能的引擎（身強），加上超靈敏的品質感測器（食神），再加上一個永不滿足的品管部門（三巳自刑）。這個組合做出來的東西，水準永遠不會差。問題是——引擎太強，有時候油門踩太大，要學會知道什麼時候可以慢下來。</div>
+  </div>
+</section>
+
+<!-- ════ 結語 ════ -->
+
+<section class="section">
+  <div class="section-header">
+    <div class="section-num">🔴</div>
+    <div>
+      <div class="section-title">當前最值得把握的機會＋最需警惕的地雷</div>
+      <div class="section-subtitle">NOW · OPPORTUNITY · WARNING</div>
+    </div>
+  </div>
+
+  <div class="oppo-box">
+    <h3>🌱 當前最值得把握的機會（2025–2026）</h3>
+    <ul>
+      <li><strong>50歲丙申大運：天乙貴人在申，貴人運正旺：</strong>申金是天乙貴人所在，當前大運恰坐申金——這個十年（50-60歲）是你人生中貴人運最強的時段。主動走進你想進入的圈子，願意開口請求協助，貴人會以你意想不到的形式出現。</li>
+      <li><strong>申金傷官在大運地支，才華泄秀的出口已開：</strong>丙申大運的申金是傷官（對己土而言），也是身強命盤的重要泄秀之神。這個大運在壓力（丙印）與才華出口（申傷官）之間形成張力，但同時也是推動你「把積累的能量真正轉化成作品或影響力」的動力來源。現在是你把畢生積累打包輸出的時機。</li>
+      <li><strong>2025乙巳年：接受七殺（乙木）的挑戰，是真正成長的機會：</strong>七殺流年對身強的你是禮物。那些讓你不舒服的批評、那些與你意見相左的人、那些逼你走出舒適圈的挑戰——2025年全力接住，你會在年底發現自己升了一個等級。</li>
+      <li><strong>60歲後丁酉大運：文昌與食神同宮，才華真正綻放：</strong>酉金是食神得地、文昌入命的最佳組合。60歲起的丁酉大運，是你人生中最適合做知識傳承、創意輸出、建立個人風格品牌的時段。現在就可以開始準備這個階段的布局。</li>
+      <li><strong>用水（壬癸水）來調候、來賺錢：</strong>水是你命盤第一用神，也是最直接的財星。任何與「流通、交換、跨越邊界」相關的事業或投資，都比封閉、靜態的資產配置更適合你。接觸水相關的環境，對你有真實的身心調節效果。</li>
+    </ul>
+  </div>
+
+  <div class="warning-box">
+    <h3>⚡ 最需警惕的地雷</h3>
+    <ul>
+      <li><strong>三巳自刑：對自己最嚴格的批評者就是你自己：</strong>你給自己定的標準，遠遠高於別人對你的期待。當「我應該做得更好」這個念頭變成日常循環，它就從驅動力變成了消耗源。練習對自己說「這樣已經很好了」，不是放棄，是智慧。</li>
+      <li><strong>2026丙午年：火旺衝動，情緒管理是頭等大事：</strong>正印疊加，火氣最盛的一年。容易發生：因為一句話傷了重要關係、因為一個衝動決定留下長期後悔、因為情緒過於強烈而讓周圍的人不知所措。這一年，讓自己慢三秒再開口，讓自己睡一覺再決策。</li>
+      <li><strong>身強比劫重，不輕易接受建議的傾向：</strong>己己並透加上三巳自刑，讓你有非常強的自我認定感。這是優點，但在重要決策上容易聽不進真正有用的不同意見。刻意為自己找一個「你信任、且敢說你不對」的人，是維持判斷力清醒的關鍵。</li>
+      <li><strong>逢申運與申年的巳申六害：</strong>當前大運丙申，申金同時與三巳構成六害。這個害的能量在2025-2026年可能以「健康小狀況、人際關係的暗中消耗、財務的不透明損失」等形式呈現。定期健康檢查，人際關係保持清晰的邊界，財務保持透明可查，是這段時期的基本防護。</li>
+      <li><strong>火土過旺容易忽略「滋潤自己」：</strong>命盤最缺水，最忌乾燥。長期在高壓、高溫的工作與生活環境中，身體與情緒的「缺水」症狀會累積——容易表現為皮膚問題、情緒焦躁、思維鑽牛角尖。增加生活中的「水元素」：多喝水、接近水、讓生活有更多流動感與彈性。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ════ 終章 ════ -->
+
+<div class="verdict">
+  <div class="verdict-earth">己土厚載</div>
+  <div class="verdict-text">
+    你是一片豐沃的田地。<br>
+    不是荒漠，不是淺薄的草皮——<br>
+    而是那種深厚、肥沃、<br>
+    能讓任何種子在上面長出豐盛果實的土地。<br><br>
+    你的挑戰從來不是「夠不夠豐盛」，<br>
+    而是「如何讓這份豐盛流動起來」。<br>
+    土地再肥，沒有水，種子也發不了芽。<br><br>
+    找到你的水——<br>
+    那個讓你的豐盛能夠流動、滋養、開花的出口——<br>
+    那一刻，你才真正活成了你命盤的最高版本。<br><br>
+    <em style="color:#C9A84C;font-size:0.9rem;">五行不是神明在審判，是能量在流動。八字告訴你的，不是你的命，是你天生習慣用哪一種電路在運作。知道了，你就可以選擇要不要升級線路。</em>
+  </div>
+  <div class="verdict-seal">命盤深度解讀</div>
+</div>
+
+</div><!-- /container -->
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.card, .yun-card, .shensha-item, .warning-box, .oppo-box, .bone-display').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(16px)';
+  el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
